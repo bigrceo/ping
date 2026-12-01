@@ -1,0 +1,6 @@
+{ "name": "ping-ely", "main": "src/worker.js", "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": { "ESCROW": "", "DEPLOY_BLOCK": "0", "PRIVY_APP_ID": "cmuvr4a1p00i00cjkk656waot" },
+  "kv_namespaces": [{ "binding": "KV", "id": "b8f17e9215954aa7bedc64fd3f34f432" }],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/@*", "/claim"] } }

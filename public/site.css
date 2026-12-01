@@ -1,0 +1,24 @@
+/* Shared chrome for every page: logo, social links, footer, transitions, loading states. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .18s ease-in both}::view-transition-new(root){animation:vt-in .28s ease-out both}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+.logo{width:1em;height:1em;color:var(--signal,#5CE1FF);vertical-align:-.12em;margin-right:.4em;flex-shrink:0}
+.brand{display:inline-flex;align-items:center}
+[data-social]{display:inline-flex;gap:10px;align-items:center}[data-social] a,.sf-social a{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;color:var(--muted,#8A9DA5);border:1px solid var(--line,#1C2C33);transition:color .15s,border-color .15s,transform .15s}
+[data-social] a:hover,.sf-social a:hover{color:var(--signal,#5CE1FF);border-color:var(--signal,#5CE1FF);transform:translateY(-2px)}
+[data-social] svg,.sf-social svg{width:14px;height:14px}
+footer[data-site]{display:grid;grid-template-columns:1.4fr 1fr auto;gap:24px 40px;align-items:start;padding:40px 20px 32px;border-top:1px solid var(--line,#1C2C33);color:var(--muted,#8A9DA5);font-size:12px;max-width:1440px;margin:0 auto}
+.sf-name{font-size:20px;color:var(--ink,#E9F1EE);letter-spacing:-.5px}.sf-brand p{margin:10px 0 0;max-width:340px;line-height:1.5}
+.sf-links{display:grid;gap:8px}.sf-links a:hover{color:var(--signal,#5CE1FF)}.sf-social{display:flex;gap:10px}
+.sf-small{grid-column:1/-1;margin:8px 0 0;font-size:10px;letter-spacing:.3px;border-top:1px solid var(--line,#1C2C33);padding-top:16px}.sf-ca{color:var(--signal,#5CE1FF);word-break:break-all}
+.skel{display:inline-block;min-width:60px;height:.9em;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(92,225,255,.12),rgba(255,255,255,.04));background-size:200% 100%;animation:skel 1.2s linear infinite;vertical-align:middle}
+@keyframes skel{to{background-position:-200% 0}}
+@media(max-width:700px){footer[data-site]{grid-template-columns:1fr;padding:32px 16px}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* Typography: Hush scale (Space Grotesk display, Inter text). */
+body{font-family:Inter,Arial,sans-serif!important}
+h1,h2,h3,.big,.h1,.brand,.tokenomics dd,.sf-name{font-family:'Space Grotesk',Inter,sans-serif!important}
+.brand .logo{width:40px;height:40px;margin:0;color:var(--signal,#5CE1FF)}
+.top .brand .logo{width:28px;height:28px}
+.crumb{font-size:11px;letter-spacing:.8px;color:var(--muted,#7E948D);margin-left:-8px}
+.sf-name .logo{width:34px;height:34px;margin-right:10px}

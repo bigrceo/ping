@@ -1,0 +1,23 @@
+/* Landing palette only. Geometry, typography and motion live in the approved styles. */
+:root{color-scheme:dark;--bg:#060B0A;--surface:#0D1715;--ink:#F2F5FA;--muted:#8A9DA5;--line:#1C2C33;--electric:#2BB8D9;--signal:#5CE1FF}
+::selection{background:#2BB8D9;color:#F2F5FA}
+:focus-visible{outline-color:var(--signal)}
+nav a:hover{color:var(--signal);border-color:var(--signal)}
+nav a[aria-current]{border-color:var(--electric)}
+.outline{border-color:var(--electric);background:rgb(13 23 21 / .5)}
+.outline:hover{background:var(--signal);border-color:var(--signal);color:var(--bg)}
+.cta{background:var(--signal);border-color:var(--signal);color:var(--bg)}
+.cta:hover{background:#9AEEFF;border-color:#9AEEFF}
+.edition i{background:var(--electric)}
+.edition i:last-child{background:var(--line)}
+.art .module{fill:var(--ink)}
+.art #grid path{stroke:var(--electric);stroke-opacity:.28}
+.art svg>rect{stroke:var(--line)}
+.ticker,.ticker>strong{border-color:var(--line)}
+.up{color:#50D68B}
+.down{color:#FF7A86}
+.strap{color:var(--muted)}
+.features,.feature,.close{border-color:var(--line)}
+.feature{background:rgb(13 23 21 / .68)}
+.feature .num{color:#9AEEFF}
+.skip{background:var(--signal);color:var(--bg)}

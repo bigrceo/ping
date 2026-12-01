@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PING — Pay anyone on X in HYPE</title>
+<meta name="description" content="Send HYPE to any X handle on Elysium. It waits in escrow until they sign in with X and claim it. Unclaimed after 30 days, it comes back to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%235CE1FF'/><g fill='none' stroke='%2305080A' stroke-width='3.2'><path d='M6 26a20 20 0 0 1 20-20'/><path d='M6 26a12 12 0 0 1 12-12'/></g><rect x='4' y='22' width='6' height='6' fill='%2305080A'/></svg>">
+<meta property="og:title" content="PING — Pay anyone on X in HYPE"><meta property="og:description" content="Send HYPE to any X handle. They claim it by signing in with X."><meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/og.png"><meta name="theme-color" content="#05080A">
+<link rel="stylesheet" href="/corehud-base.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/landing-theme.css"><link rel="stylesheet" href="/social-links.css"><link rel="stylesheet" href="/extra.css"><link rel="stylesheet" href="/ping.css">
+</head><body><div class="shell"><a class="skip" href="#send">Skip to content</a>
+<header><a href="/" class="brand" aria-label="Home"></a><nav aria-label="Main navigation"><a href="#send" aria-current="location">SEND</a><a href="#live">LIVE</a><a href="#claim">CLAIM</a><a href="#how">HOW IT WORKS</a></nav><div class="header-actions"><span class="header-social" data-social></span><button class="outline" id="connect">CONNECT WALLET ↗</button></div></header>
+<main>
+<section class="hero" id="send" aria-labelledby="headline"><div><p class="eyebrow">ELYSIUM · NATIVE HYPE · ESCROW</p><h1 id="headline">PAY ANYONE<br>ON X IN HYPE.</h1><p class="lead">Type a handle, send HYPE. It waits on Elysium until they sign in with X and claim it, no wallet needed on their side. Not claimed in 30 days, it comes back to you.</p><a class="cta" href="#live">SEE LIVE TIPS <span aria-hidden="true">↗</span></a></div>
+<div class="art desk"><form class="desk-frame send" id="sendForm" autocomplete="off" aria-label="Send HYPE to an X account">
+<div class="lp-top"><span class="lp-live"><i></i>SEND HYPE</span><span id="net">ELYSIUM 99901</span></div>
+<div class="field"><label for="q">X HANDLE OR POST LINK</label><input id="q" placeholder="@handle" spellcheck="false" autocapitalize="off"></div>
+<div class="who" id="who"><span>Who gets it shows here.</span></div>
+<div class="field"><label for="amt">AMOUNT (HYPE)</label><input id="amt" type="number" min="0.01" step="0.01" value="1" inputmode="decimal"></div>
+<div class="amts" id="amts"><button type="button" data-v="0.5">0.5</button><button type="button" data-v="1" class="on">1</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button></div>
+<button id="go" type="submit" disabled>FIND AN ACCOUNT FIRST</button>
+<p class="note" id="sendNote">2% fee. Unclaimed after 30 days, the rest goes back to your wallet.</p>
+</form><i class="lock tl"></i><i class="lock br"></i><span class="chip">PAID IN HYPE · CLAIMED WITH X</span></div></section>
+
+<div class="strap"><span>PAY VIA X<br>ON ELYSIUM</span><span>ANY HANDLE &nbsp; / &nbsp; NATIVE HYPE &nbsp; / &nbsp; CLAIM WITH X &nbsp; / &nbsp; 30-DAY REFUND</span></div>
+
+<section class="capabilities" id="live" aria-labelledby="liveTitle"><div class="section-head"><p class="eyebrow">01 / LIVE</p><h2 id="liveTitle">Every tip,<br>as it lands.</h2></div>
+<div class="panel"><div class="panel-head"><span class="dot"></span>TIPPED EVENTS · ELYSIUM · REFRESHED EVERY 10S</div>
+<div class="stats num"><div><span>TIPS</span><b id="sCount"><span class="skel" style="width:40px"></span></b></div><div><span>HYPE SENT</span><b id="sVol"><span class="skel" style="width:60px"></span></b></div><div><span>HYPE CLAIMED</span><b id="sClaim"><span class="skel" style="width:60px"></span></b></div></div>
+<ul class="feed num" id="feed"><li><span class="skel" style="width:100%;grid-column:1/-1"></span></li><li><span class="skel" style="width:100%;grid-column:1/-1"></span></li><li><span class="skel" style="width:100%;grid-column:1/-1"></span></li></ul>
+<p class="src">Source: Tipped and Claimed logs of the PING escrow, read from the Elysium RPC.</p></div></section>
+
+<section class="capabilities" id="claim" aria-labelledby="claimTitle"><div class="section-head"><p class="eyebrow">02 / CLAIM</p><h2 id="claimTitle">Got pinged?<br>Sign in with X.</h2></div>
+<div class="desk-grid"><div class="panel"><div class="panel-head"><span class="dot"></span>CLAIM</div><div id="claimMount"><div class="claim-box"><p class="claim-note">Someone sent you HYPE? Sign in with the X account it was sent to. No wallet needed, one is made for you.</p><button class="cta" id="claimStart">SIGN IN WITH X <span aria-hidden="true">↗</span></button></div></div></div>
+<div class="panel ticket"><span class="k">CHECK ANY ACCOUNT</span><div class="field" style="padding:14px 0 0"><input id="wq" placeholder="@handle" spellcheck="false" autocapitalize="off"></div><div class="big num" id="wAmt">—</div><p class="note" id="wNote">HYPE waiting for this account on Elysium.</p></div></div></section>
+
+<section class="capabilities" id="how" aria-labelledby="howTitle"><div class="section-head"><p class="eyebrow">03 / HOW IT WORKS</p><h2 id="howTitle">Three steps.<br>One contract.</h2></div><div class="features">
+<article class="feature"><span class="num">01 / SEND</span><h3>To a handle.</h3><p>Paste a handle or a post link. We look up the account's numeric X id, so a renamed handle can't take the money.</p></article>
+<article class="feature"><span class="num">02 / HELD</span><h3>In escrow on Elysium.</h3><p>Your HYPE sits in the PING contract, keyed by that X id. Nobody can move it, us included, except to the owner or back to you.</p></article>
+<article class="feature"><span class="num">03 / CLAIM</span><h3>Sign in with X.</h3><p>The owner signs in with X, picks an address, and we pay the gas to send it there. No wallet, no seed phrase to start.</p></article>
+</div></section>
+</main>
+<footer data-site></footer></div>
+<script src="/brand.js"></script><script src="/app.js" type="module"></script>
+</body></html>

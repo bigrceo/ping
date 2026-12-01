@@ -1,0 +1,15 @@
+/* Landing motion only: the approved geometry and layout remain unchanged. */
+.motion-surface{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.shell{position:relative;z-index:1}
+.art svg{overflow:visible}
+.motion-piece{transform-box:view-box;transform-origin:240px 240px;will-change:transform}
+.motion-ambient{transform-box:fill-box;transform-origin:center;animation:art-breathe var(--drift-duration,9s) ease-in-out var(--drift-delay,0s) infinite alternate}
+@keyframes art-breathe{0%{transform:translate(calc(var(--drift-x)*-.45),calc(var(--drift-y)*.3)) rotate(calc(var(--drift-r)*-.4))}50%{transform:translate(var(--drift-x),calc(var(--drift-y)*-.6)) rotate(var(--drift-r))}100%{transform:translate(calc(var(--drift-x)*-.2),var(--drift-y)) rotate(calc(var(--drift-r)*-.65))}}
+.art.is-resting .motion-ambient,.motion-suspended .motion-ambient,.motion-suspended::after{animation-play-state:paused}
+.quotes.motion-ticker{display:block;overflow:hidden;min-width:0}
+.ticker-track,.ticker-cycle{display:flex;align-items:center;width:max-content;gap:28px}
+.ticker-track{gap:0;will-change:transform}
+.ticker-cycle{flex-shrink:0;padding-right:28px}
+.ticker-cycle .quote{flex-shrink:0}
+@media(max-width:600px){.ticker-track,.ticker-cycle{gap:20px}.ticker-track{gap:0}.ticker-cycle{padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.motion-piece{transform:none!important;will-change:auto}.motion-ambient{animation:none;transform:none}.ticker-track{transform:none!important;will-change:auto}.ticker-cycle[aria-hidden="true"],.ticker-cycle .quote[aria-hidden="true"]{display:none}.quotes.motion-ticker{overflow-x:auto}}
