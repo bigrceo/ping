@@ -10,7 +10,7 @@ const ago = (t) => { if (!t) return ""; const s = Date.now() / 1000 - t; return 
 let target = null, account = null;
 const go = $("go"), note = $("sendNote");
 const setGo = () => {
-  if (!cfg.escrow) { go.disabled = true; go.textContent = "OPENS AT LAUNCH"; return; }
+  if (!cfg.escrow) { go.disabled = true; go.textContent = "ESCROW NOT DEPLOYED YET"; return; }
   if (!target) { go.disabled = true; go.textContent = "FIND AN ACCOUNT FIRST"; return; }
   go.disabled = false;
   go.textContent = account ? `SEND ${$("amt").value || 0} HYPE TO @${target.handle}` : "CONNECT WALLET & SEND";
@@ -90,7 +90,7 @@ async function loadFeed() {
     const j = await fetch("/api/feed").then((r) => r.json());
     if (!j.live) {
       $("sCount").textContent = "0"; $("sVol").textContent = "0"; $("sClaim").textContent = "0";
-      $("feed").innerHTML = '<li class="empty" style="display:block">The escrow opens at launch. The first tips will show here the second they land.</li>';
+      $("feed").innerHTML = '<li class="empty" style="display:block">The escrow isn't deployed yet. Tips show here the second they land.</li>';
       return;
     }
     $("sCount").textContent = j.count; $("sVol").textContent = fmt(j.totalVolume, 2); $("sClaim").textContent = fmt(j.totalClaimed, 2);
@@ -131,5 +131,11 @@ async function loadClaim() {
   const m = await import("/claim.js");
   m.mount($("claimMount"), cfg.privyAppId);
 }
-$("claimStart").addEventListener("click", () => { if (!cfg.privyAppId) { $("claimStart").textContent = "OPENS AT LAUNCH"; return; } loadClaim(); });
+$("claimStart").addEventListener("click", () => { if (!cfg.privyAppId) { $("claimStart").textContent = "ESCROW NOT DEPLOYED YET"; return; } loadClaim(); });
 if (location.pathname === "/claim") loadClaim();
+
+// trust strip: contract (explorer), code, CA — one click each
+{ const ex = "https://explorer.elysium.kinetiq.xyz/address/";
+  if (cfg.escrow) { const a = $("tContract"); a.textContent = cfg.escrow.slice(0, 6) + "…" + cfg.escrow.slice(-4) + " ↗"; a.href = ex + cfg.escrow; a.target = "_blank"; }
+  $("tCode").href = window.BRAND.github;
+  if (window.BRAND.ca) { const a = $("tCa"); a.textContent = window.BRAND.ca.slice(0, 6) + "…" + window.BRAND.ca.slice(-4) + " ↗"; a.href = ex + window.BRAND.ca; a.target = "_blank"; } }

@@ -2,7 +2,7 @@
 window.BRAND={
   name:'PING',
   ticker:'PING',
-  tagline:'Pay anyone on X in HYPE. They claim it by signing in with X.',
+  tagline:'Pay anyone on X in HYPE, on Elysium. Non-custodial escrow, settled on-chain.',
   accent:'#5CE1FF',
   x:'https://x.com/pingonx',
   github:'https://github.com/bigrceo/ping',
@@ -18,5 +18,5 @@ d.documentElement.style.setProperty('--signal',b.accent);
 const apply=()=>{
 for(const el of d.querySelectorAll('.brand'))if(!el.querySelector('.logo'))el.insertAdjacentHTML('afterbegin',b.logo);
 for(const el of d.querySelectorAll('[data-social]'))el.innerHTML=social();
-for(const el of d.querySelectorAll('footer[data-site]'))el.innerHTML=`<div class="sf-brand"><a href="/" class="brand sf-name">${b.logo}<b>${b.name}</b></a><p>${b.tagline}</p></div><nav class="sf-links" aria-label="Footer"><a href="#send">Send</a><a href="#live">Live tips</a><a href="#claim">Claim</a><a href="${b.github}" target="_blank" rel="noopener">Contract</a></nav><div class="sf-social">${social()}</div><p class="sf-small">Elysium (chain 99901) · paid in native HYPE · X profiles via public X mirrors · unclaimed tips go back to the sender after 30 days. CA: ${b.ca?`<span class="sf-ca">${b.ca}</span>`:'coming soon'}</p>`;};
+for(const el of d.querySelectorAll('footer[data-site]'))el.innerHTML=`<div class="sf-brand"><a href="/" class="brand sf-name">${b.logo}<b>${b.name}</b></a><p>${b.tagline}</p></div><nav class="sf-links" aria-label="Footer"><a href="#send">Send</a><a href="#live">Live tips</a><a href="#claim">Claim</a><a href="${b.github}" target="_blank" rel="noopener">Code</a></nav><div class="sf-social">${social()}</div><p class="sf-small">Elysium (chain 99901) · paid in native HYPE · X profiles via public X mirrors · unclaimed tips go back to the sender after 30 days. CA: ${b.ca?`<span class="sf-ca">${b.ca}</span>`:'coming soon'}</p>`;};
 d.readyState==='loading'?d.addEventListener('DOMContentLoaded',apply):apply();})();
