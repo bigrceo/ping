@@ -36,7 +36,7 @@ function Claim() {
     return (
       <div className="claim-box">
         <p className="claim-note">Someone sent you HYPE? Sign in with the X account it was sent to. No wallet needed, one is made for you.</p>
-        <button className="cta" onClick={() => login({ loginMethods: ["twitter"] })}>SIGN IN WITH X <span aria-hidden="true">↗</span></button>
+        <button className="cta" onClick={() => login({ loginMethods: ["twitter"] })}>Sign in with X <span aria-hidden="true">↗</span></button>
       </div>
     );
 
@@ -59,7 +59,7 @@ function Claim() {
       <div className="claim-amt num">{info ? fmt(info.amount) : "…"} <small>HYPE WAITING</small></div>
       <div className="field"><label>SEND TO (ELYSIUM ADDRESS)</label><input value={to} onChange={(e) => setTo(e.target.value.trim())} placeholder="0x…" spellCheck="false" /></div>
       <p className="claim-note">{embedded && to === embedded.address ? "This is the wallet made for your X account. Paste your own address to send it elsewhere." : "Gas is on us."}</p>
-      <button className="cta" disabled={busy || !info || info.amount === "0"} onClick={claim}>{busy ? "CLAIMING…" : "CLAIM"} <span aria-hidden="true">↗</span></button>
+      <button className="cta" disabled={busy || !info || info.amount === "0"} onClick={claim}>{busy ? "Claiming…" : "Claim"} <span aria-hidden="true">↗</span></button>
       {msg && <p className="claim-msg" role="status">{msg}{info?.tx && <a href={`https://explorer.elysium.kinetiq.xyz/tx/${info.tx}`} target="_blank" rel="noopener">View tx ↗</a>}</p>}
     </div>
   );

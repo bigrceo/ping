@@ -10,10 +10,10 @@ const ago = (t) => { if (!t) return ""; const s = Date.now() / 1000 - t; return 
 let target = null, account = null;
 const go = $("go"), note = $("sendNote");
 const setGo = () => {
-  if (!cfg.escrow) { go.disabled = true; go.textContent = "ESCROW NOT DEPLOYED YET"; return; }
-  if (!target) { go.disabled = true; go.textContent = "FIND AN ACCOUNT FIRST"; return; }
+  if (!cfg.escrow) { go.disabled = true; go.textContent = "Escrow not deployed yet"; return; }
+  if (!target) { go.disabled = true; go.textContent = "Find an account first"; return; }
   go.disabled = false;
-  go.textContent = account ? `SEND ${$("amt").value || 0} HYPE TO @${target.handle}` : "CONNECT WALLET & SEND";
+  go.textContent = account ? `Send ${$("amt").value || 0} HYPE to @${target.handle}` : "Connect wallet & send";
 };
 let t0;
 async function lookup(q, outWho, onDone) {
@@ -67,7 +67,7 @@ $("sendForm").addEventListener("submit", async (e) => {
     const amt = Number($("amt").value);
     if (!(amt > 0)) throw new Error("Enter an amount");
     const value = "0x" + (BigInt(Math.round(amt * 1e6)) * 10n ** 12n).toString(16);
-    go.disabled = true; go.textContent = "CONFIRM IN YOUR WALLET…";
+    go.disabled = true; go.textContent = "Confirm in your wallet…";
     const tx = await window.ethereum.request({ method: "eth_sendTransaction", params: [{ from: account, to: cfg.escrow, value, data: DEPOSIT + target.hash.slice(2) }] });
     const share = `https://x.com/intent/post?text=${encodeURIComponent(`@${target.handle} I just sent you ${amt} $HYPE. Claim it with your X: ${location.origin}/@${target.handle}`)}`;
     note.innerHTML = `Sent. <a href="https://explorer.elysium.kinetiq.xyz/tx/${tx}" target="_blank" rel="noopener">View tx ↗</a> · <a href="${share}" target="_blank" rel="noopener">Tell them on X ↗</a>`;
@@ -90,7 +90,7 @@ async function loadFeed() {
     const j = await fetch("/api/feed").then((r) => r.json());
     if (!j.live) {
       $("sCount").textContent = "0"; $("sVol").textContent = "0"; $("sClaim").textContent = "0";
-      $("feed").innerHTML = '<li class="empty" style="display:block">The escrow isn't deployed yet. Tips show here the second they land.</li>';
+      $("feed").innerHTML = '<li class="empty" style="display:block">The escrow is not deployed yet. Tips show here the second they land.</li>';
       return;
     }
     $("sCount").textContent = j.count; $("sVol").textContent = fmt(j.totalVolume, 2); $("sClaim").textContent = fmt(j.totalClaimed, 2);
@@ -99,7 +99,7 @@ async function loadFeed() {
     $("feed").innerHTML = j.tips.map((t) => {
       const fresh = !first && !seen.has(t.id); seen.add(t.id);
       const who = t.to ? `@${esc(t.to.handle)}` : "an X account";
-      return `<li class="${fresh ? "new" : ""}">${t.to?.avatar ? `<img src="${esc(t.to.avatar)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span class="h">${t.to ? `<a href="/@${esc(t.to.handle)}">${who}</a>` : who}<small>from ${esc(t.payer.slice(0, 6))}…${esc(t.payer.slice(-4))} · ${ago(t.at)}</small></span><a class="a" href="https://explorer.elysium.kinetiq.xyz/tx/${esc(t.tx)}" target="_blank" rel="noopener">${fmt(t.amount)} HYPE</a><span class="s ${t.status === "claimed" ? "c" : ""}">${t.status.toUpperCase()}</span></li>`;
+      return `<li class="${fresh ? "new" : ""}">${t.to?.avatar ? `<img src="${esc(t.to.avatar)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span class="h">${t.to ? `<a href="/@${esc(t.to.handle)}">${who}</a>` : who}<small>from ${esc(t.payer.slice(0, 6))}…${esc(t.payer.slice(-4))} · ${ago(t.at)}</small></span><a class="a" href="https://explorer.elysium.kinetiq.xyz/tx/${esc(t.tx)}" target="_blank" rel="noopener">${fmt(t.amount)} HYPE</a><span class="s ${t.status === "claimed" ? "c" : ""}">${t.status === "claimed" ? "Claimed" : "Waiting"}</span></li>`;
     }).join("");
   } catch {
     $("feed").innerHTML = '<li class="empty" style="display:block">Elysium RPC unreachable, retrying…</li>';
@@ -131,7 +131,7 @@ async function loadClaim() {
   const m = await import("/claim.js");
   m.mount($("claimMount"), cfg.privyAppId);
 }
-$("claimStart").addEventListener("click", () => { if (!cfg.privyAppId) { $("claimStart").textContent = "ESCROW NOT DEPLOYED YET"; return; } loadClaim(); });
+$("claimStart").addEventListener("click", () => { if (!cfg.privyAppId) { $("claimStart").textContent = "Escrow not deployed yet"; return; } loadClaim(); });
 if (location.pathname === "/claim") loadClaim();
 
 // trust strip: contract (explorer), code, CA — one click each
